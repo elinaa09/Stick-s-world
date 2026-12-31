@@ -7,20 +7,41 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -2.0
+offset_right = -4.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Level 1" type="Label" parent="." unique_id=634687771]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
 
 [node name="Back" type="Button" parent="." unique_id=744386815]
 layout_mode = 1
 anchors_preset = -1
 anchor_bottom = 0.048
-offset_right = 8.0
-offset_bottom = -23.104
-text = "Back
+offset_left = 21.0
+offset_top = 575.0
+offset_right = 208.0
+offset_bottom = 597.896
+text = "Go Back
 "
 script = ExtResource("1_c7s6e")
+
+[node name="Map" type="Sprite2D" parent="." unique_id=1476519034]
+position = Vector2(1369, 321)
+scale = Vector2(1.421875, 2.9722223)
+
+[node name="Parkour" type="Button" parent="Map" unique_id=331401558]
+offset_left = -675.86816
+offset_top = -29.271034
+offset_right = -511.29675
+offset_bottom = 1.7289734
+text = "Enter parkour
+
+"
+
+[node name="street" type="Button" parent="Map" unique_id=1064742457]
+offset_left = -680.0879
+offset_top = 8.411213
+offset_right = -511.99994
+offset_bottom = 39.411213
+text = "Enter street"

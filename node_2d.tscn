@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dfkuj8cn43233"]
 
-[ext_resource type="Texture2D" uid="uid://bxgl78mc7vsoi" path="res://stickworldbg.png" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://byl6ggu1pq0br" path="res://simple menu.png" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://bnkocrsh0ctpf" path="res://main_menu.gd" id="2_0e48y"]
 
 [node name="Node2D" type="Node2D" unique_id=321580750]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=789438019]
-position = Vector2(582.00006, 324)
-scale = Vector2(1.0035965, 0.98765427)
-texture = ExtResource("1_wtcfe")
+position = Vector2(576.1548, 320.66663)
+scale = Vector2(2.993986, 2.9475307)
+texture = ExtResource("1_0e48y")
 
 [node name="Main menu" type="Control" parent="." unique_id=1103438699]
 layout_mode = 3
@@ -24,9 +24,9 @@ script = ExtResource("2_0e48y")
 [node name="Start" type="Button" parent="Main menu" unique_id=763812067]
 layout_mode = 0
 offset_left = 474.0
-offset_top = 238.0
+offset_top = 253.0
 offset_right = 661.0
-offset_bottom = 286.0
+offset_bottom = 301.0
 text = "Start
 "
 
