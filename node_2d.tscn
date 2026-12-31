@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dfkuj8cn43233"]
+
+[ext_resource type="Texture2D" uid="uid://bxgl78mc7vsoi" path="res://stickworldbg.png" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://bnkocrsh0ctpf" path="res://main_menu.gd" id="2_0e48y"]
+
+[node name="Node2D" type="Node2D" unique_id=321580750]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=789438019]
+position = Vector2(582.00006, 324)
+scale = Vector2(1.0035965, 0.98765427)
+texture = ExtResource("1_wtcfe")
+
+[node name="Main menu" type="Control" parent="." unique_id=1103438699]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+script = ExtResource("2_0e48y")
+
+[node name="Start" type="Button" parent="Main menu" unique_id=763812067]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 238.0
+offset_right = 661.0
+offset_bottom = 286.0
+text = "Start
+"
+
+[node name="Map" type="Button" parent="Main menu" unique_id=1051528095]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 312.0
+offset_right = 662.0
+offset_bottom = 360.0
+text = "Map"
+
+[node name="Character customization" type="Button" parent="Main menu" unique_id=1988364411]
+layout_mode = 0
+offset_left = 907.0
+offset_top = 478.0
+offset_right = 1157.0
+offset_bottom = 538.0
+text = "Character Customization
+"
+
+[node name="Sounds" type="Button" parent="Main menu" unique_id=498571328]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 478.0
+offset_right = 129.0
+offset_bottom = 531.0
+text = "Sounds"

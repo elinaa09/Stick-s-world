@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c6l3m34rw83ku"]
+
+[ext_resource type="Script" uid="uid://dkqb4bjgp2188" path="res://back.gd" id="1_3j8lq"]
+
+[node name="Control" type="Control" unique_id=1869385027]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Level 1" type="Label" parent="." unique_id=634687771]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Back" type="Button" parent="." unique_id=744386815]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 0.048
+offset_right = 8.0
+offset_bottom = -23.104
+text = "Back
+"
+script = ExtResource("1_3j8lq")
