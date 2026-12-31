@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7m32l6q6sp43"]
 
 [ext_resource type="Script" uid="uid://dkqb4bjgp2188" path="res://back.gd" id="1_c7s6e"]
+[ext_resource type="Script" uid="uid://cpvnyoournp5t" path="res://parkour.gd" id="2_wijl4"]
 
 [node name="Control" type="Control" unique_id=1869385027]
 layout_mode = 3
@@ -38,6 +39,7 @@ offset_bottom = 1.7289734
 text = "Enter parkour
 
 "
+script = ExtResource("2_wijl4")
 
 [node name="street" type="Button" parent="Map" unique_id=1064742457]
 offset_left = -680.0879
