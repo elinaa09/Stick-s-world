@@ -1,21 +1,21 @@
 [gd_scene format=3 uid="uid://c3r4i43fe7y4l"]
 
 [ext_resource type="Script" uid="uid://qbltjl4m0ece" path="res://player.gd" id="1_4flbx"]
-[ext_resource type="Texture2D" uid="uid://bh6ycp3wl3dsy" path="res://punch5.png" id="2_2hs0m"]
-[ext_resource type="Texture2D" uid="uid://d3hsvn6y3aqm6" path="res://kick1.png" id="2_bwjto"]
-[ext_resource type="Texture2D" uid="uid://bu755i38dfg2" path="res://Punch2.png" id="3_1jxqw"]
-[ext_resource type="Texture2D" uid="uid://0o78q8i3otve" path="res://kick5.png" id="3_606se"]
-[ext_resource type="Texture2D" uid="uid://n6q0g1owykvp" path="res://punch1.png" id="4_dw050"]
-[ext_resource type="Texture2D" uid="uid://p1nu7ab6v7xe" path="res://kick2.png" id="4_u1c27"]
-[ext_resource type="Texture2D" uid="uid://cm4wm4w0b2tfu" path="res://Punch3.png" id="5_b26j0"]
-[ext_resource type="Texture2D" uid="uid://b4r0j125rumon" path="res://kick3.png" id="5_op7ga"]
-[ext_resource type="Texture2D" uid="uid://dq7conb0hee57" path="res://kick4.png" id="6_q13i1"]
+[ext_resource type="Texture2D" uid="uid://dwxoxjpju3ddu" path="res://punch5.png" id="2_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://dxiss2oy6dum5" path="res://kick1.png" id="2_bwjto"]
+[ext_resource type="Texture2D" uid="uid://n7opg1fk50ih" path="res://kick5.png" id="3_606se"]
+[ext_resource type="Texture2D" uid="uid://bmavnkjlybf1p" path="res://punch1.png" id="4_dw050"]
+[ext_resource type="Texture2D" uid="uid://fpr8alrwcdxf" path="res://kick2.png" id="4_u1c27"]
+[ext_resource type="Texture2D" uid="uid://dh1oh5n74hrd5" path="res://kick3.png" id="5_op7ga"]
+[ext_resource type="Texture2D" uid="uid://blscmucxolx7w" path="res://punch3.png" id="8_606se"]
+[ext_resource type="Texture2D" uid="uid://0xs47osdynvt" path="res://punch4.png" id="9_u1c27"]
 [ext_resource type="Texture2D" uid="uid://cjpr71h3ut4xi" path="res://run1.png" id="11_pylmc"]
+[ext_resource type="Texture2D" uid="uid://dwi6iip281vu2" path="res://punch2.png" id="12_op7ga"]
 [ext_resource type="Texture2D" uid="uid://div2m7lpv0ujk" path="res://run2.png" id="12_pbfsw"]
 [ext_resource type="Texture2D" uid="uid://ne6sodbmu2wb" path="res://run3.png" id="13_5tmop"]
 [ext_resource type="Texture2D" uid="uid://uo6uhromwarl" path="res://run4.png" id="14_7ahtn"]
-[ext_resource type="Texture2D" uid="uid://b5jr71ubbof67" path="res://jump1.png" id="15_u1c27"]
-[ext_resource type="Texture2D" uid="uid://cpfqovgo385h3" path="res://jump2.png" id="16_op7ga"]
+[ext_resource type="Texture2D" uid="uid://c36utwflr6ev7" path="res://jump1.png" id="15_u1c27"]
+[ext_resource type="Texture2D" uid="uid://bx13kjniflkic" path="res://jump2.png" id="16_op7ga"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u1c27"]
 radius = 31.0
@@ -38,46 +38,49 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("16_op7ga")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"jump",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_bwjto")
+"texture": ExtResource("3_606se")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_op7ga")
+"texture": ExtResource("2_bwjto")
 }, {
 "duration": 1.0,
 "texture": ExtResource("3_606se")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_q13i1")
+"texture": ExtResource("4_u1c27")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_u1c27")
+"texture": ExtResource("5_op7ga")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"kick",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_1jxqw")
+"texture": ExtResource("8_606se")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_u1c27")
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_dw050")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_b26j0")
+"texture": ExtResource("2_2hs0m")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_2hs0m")
+"texture": ExtResource("12_op7ga")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"punch",
-"speed": 7.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -107,7 +110,7 @@ shape = SubResource("CapsuleShape2D_u1c27")
 position = Vector2(0, -6.562502)
 scale = Vector2(0.0814209, 0.19030762)
 sprite_frames = SubResource("SpriteFrames_i3pqv")
-animation = &"idle"
+animation = &"jump"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=87312101]
 limit_left = 0
