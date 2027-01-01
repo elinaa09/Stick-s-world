@@ -46,12 +46,16 @@ func _physics_process(delta):
 	if not busy:
 		if Input.is_action_just_pressed("punch"):
 			anim.play("punch")
+			$punch_sound.play()
 		elif Input.is_action_just_pressed("kick"):
 			anim.play("kick")
+			$kick_sound.play()
 		elif not is_on_floor():
 			anim.play("jump")
+			$jump_sound.play()
 		elif direction != 0:
 			anim.play("run")
+			$run_sound.play()
 		else:
 			anim.play("idle")
 			
@@ -60,6 +64,12 @@ func _physics_process(delta):
 		for i in get_slide_collision_count():
 			var c = get_slide_collision(i)
 			print("  touching ", c.get_collider().name, " shape ", c.get_collider_shape().name, " normal ", c.get_normal())
+			
+	if direction != 0 and is_on_floor():
+		if not $run_sound.playing:
+			$run_sound.play()
+	else:
+		$run_sound.stop()
 
 	if position.y > 900:
 		position = start
