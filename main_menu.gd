@@ -4,7 +4,7 @@ var pages = {
 	"start": "res://start.tscn",
 	"map": "res://map.tscn",
 	"char": "res://customize.tscn",
-	"sound": "res://sound.tscn",
+	"sound": "res://sound.tcn",
 }
 
 func _ready():

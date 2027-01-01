@@ -36,6 +36,7 @@ func _physics_process(delta):
 	velocity.x = direction * 350
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = -700
+		$jump_sound.play()      # sound
 	move_and_slide()
 		
 	var anim = $AnimatedSprite2D
@@ -52,18 +53,13 @@ func _physics_process(delta):
 			$kick_sound.play()
 		elif not is_on_floor():
 			anim.play("jump")
-			$jump_sound.play()
+		
 		elif direction != 0:
 			anim.play("run")
-			$run_sound.play()
+
 		else:
 			anim.play("idle")
 			
-	if Engine.get_physics_frames() % 60 == 0:
-		print("y=", position.y, " speed=", velocity.y, " moved=", get_position_delta(), " hits=", get_slide_collision_count())
-		for i in get_slide_collision_count():
-			var c = get_slide_collision(i)
-			print("  touching ", c.get_collider().name, " shape ", c.get_collider_shape().name, " normal ", c.get_normal())
 			
 	if direction != 0 and is_on_floor():
 		if not $run_sound.playing:

@@ -1,28 +1,83 @@
 [gd_scene format=3 uid="uid://br0glsbts2shh"]
 
-[ext_resource type="Script" uid="uid://dkqb4bjgp2188" path="res://back.gd" id="1_ots34"]
+[ext_resource type="Texture2D" uid="uid://chdwwcie4x8ai" path="res://map1.jpg" id="1_qn1rc"]
+[ext_resource type="Texture2D" uid="uid://dcqttya4c1f86" path="res://map2.jpg" id="2_1n0d2"]
+[ext_resource type="Texture2D" uid="uid://br1r75ifhadvs" path="res://map3.jpg" id="3_oiuna"]
+[ext_resource type="Texture2D" uid="uid://cuwltg62b8tam" path="res://map4.jpg" id="4_4a3qj"]
+[ext_resource type="Texture2D" uid="uid://ce8hl0n05fyp8" path="res://map5.jpg" id="5_g38d0"]
 
-[node name="Control" type="Control" unique_id=1869385027]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y5hus"]
+size = Vector2(870.5, 120.5)
 
-[node name="Parkour" type="Label" parent="." unique_id=634687771]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Parkour
-"
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xhjua"]
+size = Vector2(123, 69.5)
 
-[node name="Back" type="Button" parent="." unique_id=744386815]
-layout_mode = 1
-anchors_preset = -1
-anchor_bottom = 0.048
-offset_right = 8.0
-offset_bottom = -23.104
-text = "Back
-"
-script = ExtResource("1_ots34")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eoyqc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86pfa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aegc4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dbrhy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kc8yn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khfag"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fv1p"]
+
+[node name="Node2D" type="Node2D" unique_id=1336672359]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1008932915]
+position = Vector2(452.75, 582.25)
+shape = SubResource("RectangleShape2D_y5hus")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1648607619]
+position = Vector2(455.5, 472.75)
+shape = SubResource("RectangleShape2D_xhjua")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=973250968]
+shape = SubResource("RectangleShape2D_eoyqc")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=1441647217]
+shape = SubResource("RectangleShape2D_86pfa")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="." unique_id=940318778]
+shape = SubResource("RectangleShape2D_aegc4")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="." unique_id=1496224818]
+shape = SubResource("RectangleShape2D_dbrhy")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="." unique_id=438004284]
+shape = SubResource("RectangleShape2D_kc8yn")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="." unique_id=412705908]
+shape = SubResource("RectangleShape2D_khfag")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="." unique_id=2111515059]
+shape = SubResource("RectangleShape2D_6fv1p")
+
+[node name="Map1" type="Sprite2D" parent="." unique_id=1328219176]
+position = Vector2(1475, 321.99997)
+scale = Vector2(2.7240741, 2.1133332)
+texture = ExtResource("1_qn1rc")
+
+[node name="Map2" type="Sprite2D" parent="." unique_id=272851485]
+position = Vector2(4190, 338)
+scale = Vector2(2.2916665, 2.0751634)
+texture = ExtResource("2_1n0d2")
+
+[node name="Map3" type="Sprite2D" parent="." unique_id=1444207396]
+position = Vector2(7070, 333)
+scale = Vector2(3.1, 2.0641026)
+texture = ExtResource("3_oiuna")
+
+[node name="Map4" type="Sprite2D" parent="." unique_id=1987352698]
+position = Vector2(10234, 317.5)
+scale = Vector2(2.774074, 2.153595)
+texture = ExtResource("4_4a3qj")
+
+[node name="Map5" type="Sprite2D" parent="." unique_id=600035881]
+position = Vector2(13056.999, 330)
+scale = Vector2(2.4574075, 2.078778)
+texture = ExtResource("5_g38d0")

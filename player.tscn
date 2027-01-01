@@ -16,6 +16,10 @@
 [ext_resource type="Texture2D" uid="uid://uo6uhromwarl" path="res://run4.png" id="14_7ahtn"]
 [ext_resource type="Texture2D" uid="uid://c36utwflr6ev7" path="res://jump1.png" id="15_u1c27"]
 [ext_resource type="Texture2D" uid="uid://bx13kjniflkic" path="res://jump2.png" id="16_op7ga"]
+[ext_resource type="AudioStream" uid="uid://c3m7p63lwxuet" path="res://punch.mp3" id="17_pbfsw"]
+[ext_resource type="AudioStream" uid="uid://bxgq1wdbt8nly" path="res://kick.mp3" id="18_5tmop"]
+[ext_resource type="AudioStream" uid="uid://c1ec1hh6l88n3" path="res://run.mp3" id="19_7ahtn"]
+[ext_resource type="AudioStream" uid="uid://bu2plo25pibku" path="res://jump.mp3" id="20_7lmhl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u1c27"]
 radius = 31.0
@@ -116,3 +120,25 @@ animation = &"jump"
 limit_left = 0
 limit_top = 0
 limit_bottom = 648
+
+[node name="Punch" type="AudioStreamPlayer" parent="." unique_id=719190481]
+stream = ExtResource("17_pbfsw")
+
+[node name="punch_sound" type="AudioStreamPlayer2D" parent="." unique_id=1099226138]
+stream = ExtResource("17_pbfsw")
+
+[node name="Kick" type="AudioStreamPlayer" parent="." unique_id=1514548993]
+stream = ExtResource("18_5tmop")
+
+[node name="kick_sound" type="AudioStreamPlayer2D" parent="." unique_id=1055709353]
+
+[node name="Run" type="AudioStreamPlayer" parent="." unique_id=1227495864]
+stream = ExtResource("19_7ahtn")
+
+[node name="run_sound" type="AudioStreamPlayer2D" parent="." unique_id=2086079889]
+stream = ExtResource("19_7ahtn")
+
+[node name="Jump" type="AudioStreamPlayer" parent="." unique_id=65163682]
+stream = ExtResource("20_7lmhl")
+
+[node name="jump_sound" type="AudioStreamPlayer2D" parent="." unique_id=1752693454]
