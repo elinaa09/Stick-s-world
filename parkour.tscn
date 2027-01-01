@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bwlvi28hmva3d" path="res://parkour.png" id="1_8as1s"]
 [ext_resource type="Script" uid="uid://cci6q3oer0na7" path="res://controls.gd" id="2_h85x6"]
+[ext_resource type="Script" uid="uid://d3vu7ytkuk0fk" path="res://pickup.gd" id="3_ili6x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h85x6"]
 size = Vector2(555.375, 130)
@@ -168,6 +169,7 @@ shape = SubResource("RectangleShape2D_ksvkm")
 script = ExtResource("2_h85x6")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=320291779]
+script = ExtResource("3_ili6x")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=816040556]
 shape = SubResource("RectangleShape2D_d8p2v")

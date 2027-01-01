@@ -1,16 +1,140 @@
 [gd_scene format=3 uid="uid://c3r4i43fe7y4l"]
 
 [ext_resource type="Script" uid="uid://qbltjl4m0ece" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://bh6ycp3wl3dsy" path="res://punch5.png" id="2_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://d3hsvn6y3aqm6" path="res://kick1.png" id="2_bwjto"]
+[ext_resource type="Texture2D" uid="uid://bu755i38dfg2" path="res://Punch2.png" id="3_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://0o78q8i3otve" path="res://kick5.png" id="3_606se"]
+[ext_resource type="Texture2D" uid="uid://n6q0g1owykvp" path="res://punch1.png" id="4_dw050"]
+[ext_resource type="Texture2D" uid="uid://p1nu7ab6v7xe" path="res://kick2.png" id="4_u1c27"]
+[ext_resource type="Texture2D" uid="uid://cm4wm4w0b2tfu" path="res://Punch3.png" id="5_b26j0"]
+[ext_resource type="Texture2D" uid="uid://b4r0j125rumon" path="res://kick3.png" id="5_op7ga"]
+[ext_resource type="Texture2D" uid="uid://dq7conb0hee57" path="res://kick4.png" id="6_q13i1"]
+[ext_resource type="Texture2D" uid="uid://cjpr71h3ut4xi" path="res://run1.png" id="11_pylmc"]
+[ext_resource type="Texture2D" uid="uid://div2m7lpv0ujk" path="res://run2.png" id="12_pbfsw"]
+[ext_resource type="Texture2D" uid="uid://ne6sodbmu2wb" path="res://run3.png" id="13_5tmop"]
+[ext_resource type="Texture2D" uid="uid://uo6uhromwarl" path="res://run4.png" id="14_7ahtn"]
+[ext_resource type="Texture2D" uid="uid://b5jr71ubbof67" path="res://jump1.png" id="15_u1c27"]
+[ext_resource type="Texture2D" uid="uid://cpfqovgo385h3" path="res://jump2.png" id="16_op7ga"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7lmhl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dx0e4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bwjto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_606se")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_u1c27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_op7ga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_q13i1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_i3pqv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1jxqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dw050")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_b26j0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2hs0m")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jm5j8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7hik5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_pylmc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_pbfsw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_5tmop")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_7ahtn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q13i1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pylmc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_u1c27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_op7ga")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Player" type="CharacterBody2D" unique_id=1186144142]
 script = ExtResource("1_4flbx")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=284433126]
+[node name="kick" type="CollisionShape2D" parent="." unique_id=1365807176]
+visible = false
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_7lmhl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="kick" unique_id=1836324326]
+visible = false
+sprite_frames = SubResource("SpriteFrames_dx0e4")
+frame = 1
+frame_progress = 0.38237333
+
+[node name="punch" type="CollisionShape2D" parent="." unique_id=284433126]
+visible = false
 shape = SubResource("RectangleShape2D_onrkg")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D" unique_id=1966806621]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="punch" unique_id=1966806621]
+visible = false
+position = Vector2(1, 1)
 sprite_frames = SubResource("SpriteFrames_i3pqv")
+
+[node name="run" type="CollisionShape2D" parent="." unique_id=1457123059]
+shape = SubResource("RectangleShape2D_jm5j8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="run" unique_id=437313875]
+sprite_frames = SubResource("SpriteFrames_7hik5")
+frame = 1
+frame_progress = 0.49468607
+
+[node name="jump" type="CollisionShape2D" parent="." unique_id=911290425]
+shape = SubResource("RectangleShape2D_q13i1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="jump" unique_id=4104697]
+sprite_frames = SubResource("SpriteFrames_pylmc")
