@@ -28,6 +28,9 @@ func hurt():
 	
 
 func _physics_process(delta):
+	safe = max(safe - delta, 0.0)
+	modulate.a = 0.4 if safe > 0 else 1.0
+	
 	velocity.y += 1500 * delta
 	var direction = Input.get_axis("move_left", "move_right")
 	velocity.x = direction * 350
@@ -38,7 +41,6 @@ func _physics_process(delta):
 	var anim = $AnimatedSprite2D
 	if direction != 0:
 		anim.flip_h = direction < 0
-		anim.scale.x = -abs(anim.scale.x) if anim.animation in ["punch", "kick"] else abs(anim.scale.x)
 		
 	var busy = anim.animation in ["punch", "kick"] and anim.is_playing()
 	if not busy:
@@ -60,4 +62,7 @@ func _physics_process(delta):
 			print("  touching ", c.get_collider().name, " shape ", c.get_collider_shape().name, " normal ", c.get_normal())
 
 	if position.y > 900:
-		get_tree().reload_current_scene()
+		position = start
+		velocity = Vector2.ZERO
+		safe = 0.0
+		hurt()

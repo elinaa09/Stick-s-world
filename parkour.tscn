@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bwlvi28hmva3d" path="res://parkour.png" id="1_8as1s"]
 [ext_resource type="Script" uid="uid://cci6q3oer0na7" path="res://controls.gd" id="2_h85x6"]
+[ext_resource type="Script" uid="uid://b2itbu2qpqje5" path="res://spikes.gd" id="2_pdddx"]
 [ext_resource type="Script" uid="uid://d3vu7ytkuk0fk" path="res://pickup.gd" id="3_ili6x"]
 [ext_resource type="PackedScene" uid="uid://c3r4i43fe7y4l" path="res://player.tscn" id="4_06hjh"]
 
@@ -153,6 +154,7 @@ position = Vector2(4042, 482.72266)
 shape = SubResource("RectangleShape2D_7r38r")
 
 [node name="Spikes" type="Area2D" parent="." unique_id=1534965113]
+script = ExtResource("2_pdddx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes" unique_id=790237277]
 position = Vector2(1712.5, 501.75)
