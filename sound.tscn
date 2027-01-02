@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c6l3m34rw83ku"]
 
 [ext_resource type="Script" uid="uid://dkqb4bjgp2188" path="res://back.gd" id="1_3j8lq"]
+[ext_resource type="Script" uid="uid://bvguprryae81n" path="res://sound_menu.gd" id="1_7ywqe"]
 
 [node name="Control" type="Control" unique_id=1869385027]
 layout_mode = 3
@@ -10,10 +11,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Level 1" type="Label" parent="." unique_id=634687771]
+[node name="Node2D" type="Node2D" parent="." unique_id=1630941164]
+script = ExtResource("1_7ywqe")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1417192948]
 layout_mode = 0
 offset_right = 40.0
-offset_bottom = 23.0
+offset_bottom = 40.0
 
 [node name="Back" type="Button" parent="." unique_id=744386815]
 layout_mode = 1
