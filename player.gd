@@ -19,7 +19,7 @@ func _ready():
 	label.text = "♥".repeat(hearts)
 	layer.add_child(label)
 	
-func hurt():
+func hurt(cause = "Spikes"):
 	if safe > 0 or hearts <= 0:
 		return
 	hearts -= 1
@@ -27,7 +27,29 @@ func hurt():
 	safe = 1.5
 	velocity.y = -500
 	if hearts == 0:
-		get_tree().reload_current_scene.call_deferred()
+		die(cause)
+		
+func die(cause):
+	var floaters = get_node_or_null("../Floaters")
+	var score = floaters.score if floaters else 0
+
+	var file = ConfigFile.new()
+	file.load("user://save.cfg")
+	var best = max(score, file.get_value("game", "best", 0))
+	file.set_value("game", "best", best)
+	file.save("user://save.cfg")
+   
+	$"../DeathScreen/Score".text = "Score: %d" % score
+	$"../DeathScreen/Best".text = "High score: %d" % best
+	$"../DeathScreen/Cause".text =  "Cause of Death: " + cause
+	$"../DeathScreen".show()
+	if not $"../DeathScreen/Again".pressed.is_connected(restart):
+		$"../DeathScreen/Again".pressed.connect(restart)
+	get_tree().paused = true
+	
+func restart():
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 	
 
 func _physics_process(delta):
@@ -81,4 +103,4 @@ func _physics_process(delta):
 		position = start
 		velocity = Vector2.ZERO
 		safe = 0.0
-		hurt()
+		hurt("Fell into a gap")

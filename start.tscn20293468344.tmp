@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://br0glsbts2shh"]
+
+[ext_resource type="PackedScene" uid="uid://c3r4i43fe7y4l" path="res://player.tscn" id="1_1n0d2"]
+[ext_resource type="PackedScene" uid="uid://d3qowmqv6o7co" path="res://start_chunk.tscn" id="1_y5hus"]
+[ext_resource type="Script" uid="uid://bjprbyhbomc2n" path="res://start.gd" id="2_y5hus"]
+[ext_resource type="Script" uid="uid://okgsttg0i4m6" path="res://floaters.gd" id="5_oiuna"]
+[ext_resource type="Script" uid="uid://cci6q3oer0na7" path="res://controls.gd" id="6_pob1m"]
+
+[node name="Node2D" type="Node2D" unique_id=1336672359]
+script = ExtResource("2_y5hus")
+
+[node name="Chunk" parent="." unique_id=197443817 instance=ExtResource("1_y5hus")]
+
+[node name="controls" type="CanvasLayer" parent="." unique_id=1111022244]
+script = ExtResource("6_pob1m")
+
+[node name="Player" parent="." unique_id=1186144142 instance=ExtResource("1_1n0d2")]
+up_direction = Vector2(0.0024999923, 0.9999969)
+
+[node name="DeathScreen" type="CanvasLayer" parent="." unique_id=1981881220]
+
+[node name="Score" type="Label" parent="DeathScreen" unique_id=1639245926]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Best" type="Label" parent="DeathScreen" unique_id=465153923]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Cause" type="Label" parent="DeathScreen" unique_id=1200631911]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Again" type="Button" parent="DeathScreen" unique_id=342126708]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Play Adgain"
+
+[node name="Floaters" type="Node2D" parent="." unique_id=1632573893]
+script = ExtResource("5_oiuna")

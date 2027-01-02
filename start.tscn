@@ -3,8 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://c3r4i43fe7y4l" path="res://player.tscn" id="1_1n0d2"]
 [ext_resource type="PackedScene" uid="uid://d3qowmqv6o7co" path="res://start_chunk.tscn" id="1_y5hus"]
 [ext_resource type="Script" uid="uid://bjprbyhbomc2n" path="res://start.gd" id="2_y5hus"]
+[ext_resource type="Texture2D" uid="uid://bbodfaiwntayl" path="res://death.png" id="5_4a3qj"]
 [ext_resource type="Script" uid="uid://okgsttg0i4m6" path="res://floaters.gd" id="5_oiuna"]
 [ext_resource type="Script" uid="uid://cci6q3oer0na7" path="res://controls.gd" id="6_pob1m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4a3qj"]
+bg_color = Color(0.07058824, 0.07058824, 0.07058824, 1)
 
 [node name="Node2D" type="Node2D" unique_id=1336672359]
 script = ExtResource("2_y5hus")
@@ -17,5 +21,49 @@ script = ExtResource("6_pob1m")
 [node name="Player" parent="." unique_id=1186144142 instance=ExtResource("1_1n0d2")]
 up_direction = Vector2(0.0024999923, 0.9999969)
 
+[node name="DeathScreen" type="CanvasLayer" parent="." unique_id=1981881220]
+process_mode = 3
+layer = 10
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="DeathScreen" unique_id=524629186]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("5_4a3qj")
+expand_mode = 1
+
+[node name="Score" type="Label" parent="DeathScreen" unique_id=1639245926]
+offset_left = 70.0
+offset_top = 270.0
+offset_right = 71.0
+offset_bottom = 293.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+
+[node name="Best" type="Label" parent="DeathScreen" unique_id=465153923]
+offset_left = 70.0
+offset_top = 340.0
+offset_right = 71.0
+offset_bottom = 363.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+
+[node name="Cause" type="Label" parent="DeathScreen" unique_id=1200631911]
+offset_left = 250.0
+offset_top = 495.0
+offset_right = 251.0
+offset_bottom = 518.0
+theme_override_colors/font_color = Color(0.2509804, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+
+[node name="Again" type="Button" parent="DeathScreen" unique_id=342126708]
+offset_left = 300.0
+offset_top = 560.0
+offset_right = 398.0
+offset_bottom = 591.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_4a3qj")
+text = "Play Again"
+
 [node name="Floaters" type="Node2D" parent="." unique_id=1632573893]
+position = Vector2(9, 10)
 script = ExtResource("5_oiuna")
