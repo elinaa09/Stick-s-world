@@ -6,7 +6,10 @@ var start
 var label
 
 func _ready():
+	motion_mode = CharacterBody2D.MOTION_MODE_GROUNDED
+	up_direction = Vector2.UP
 	start = position
+	
 	var layer = CanvasLayer.new()
 	add_child(layer)
 	label = Label.new()
@@ -34,10 +37,17 @@ func _physics_process(delta):
 	velocity.y += 1500 * delta
 	var direction = Input.get_axis("move_left", "move_right")
 	velocity.x = direction * 350
+	
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = -700
 		$jump_sound.play()      # sound
 	move_and_slide()
+	
+	if Input.is_action_just_pressed("jump"):
+		print("W pressed, floor=", is_on_floor())
+	if Engine.get_physics_frames() % 60 == 0:
+		print("floor=", is_on_floor(), " anim=", $AnimatedSprite2D.animation)
+	
 		
 	var anim = $AnimatedSprite2D
 	if direction != 0:
